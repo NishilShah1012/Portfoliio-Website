@@ -11,6 +11,7 @@ dist/
 # Dependencies
 /node_modules
 node_modules/
+node_modules
 
 # Angular & Vite / Vitest caches
 /.angular
