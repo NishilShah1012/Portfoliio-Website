@@ -1,0 +1,85 @@
+<div class="ambient-canvas" aria-hidden="true">
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+  <div class="ambient-orb ambient-orb-3"></div>
+  <div class="ambient-grid"></div>
+</div>
+
+<app-navbar
+  [activeSection]="activeSection()"
+  [scrolled]="scrolled()"
+  [scrollProgress]="scrollProgress()"
+  (selectSection)="scrollToSection($event)"
+  (openPalette)="paletteOpen.set(true)"
+/>
+
+<main>
+  <app-hero (selectSection)="scrollToSection($event)" />
+  <app-dev-workspace (navigateSection)="scrollToSection($event)" />
+  <app-experience />
+  <app-projects (inspectProject)="selectedProject.set($event)" />
+  <app-skills />
+  <app-education />
+  <app-contact />
+</main>
+
+<footer class="portfolio-footer py-4">
+  <div class="container">
+    <div class="glass-panel px-4 py-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="footer-copy font-mono-dev">
+        © {{ currentYear }} {{ profile.name }} · Engineered with Angular &amp; Bootstrap
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <a
+          [href]="profile.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link font-mono-dev"
+        >
+          GitHub
+        </a>
+        <a
+          [href]="profile.linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link font-mono-dev"
+        >
+          LinkedIn
+        </a>
+        <button
+          type="button"
+          class="footer-cmd font-mono-dev"
+          (click)="paletteOpen.set(true)"
+        >
+          Ctrl+K
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+@if (showTopButton()) {
+  <button
+    type="button"
+    class="scroll-top-btn glass-panel"
+    aria-label="Scroll back to top"
+    (click)="scrollToTop()"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+}
+
+<app-project-modal
+  [project]="selectedProject()"
+  (close)="selectedProject.set(null)"
+/>
+
+<app-command-palette
+  [open]="paletteOpen()"
+  (close)="paletteOpen.set(false)"
+  (navigateSection)="scrollToSection($event)"
+  (inspectProject)="selectedProject.set($event)"
+/>
