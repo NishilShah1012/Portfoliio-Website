@@ -1,0 +1,56 @@
+.portfolio-footer {
+  padding-bottom: 2.5rem;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-link {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+.footer-cmd {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 0.22rem 0.55rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.footer-cmd:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-border);
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 1030;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: modalSlideUp 0.24s var(--ease-butter);
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
